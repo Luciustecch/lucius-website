@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lucius Technologies (禹光科技) · ISE 2027 Event Microsite</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --panel: #111824;
+      --panel-hi: #162032;
+      --text: #edf2f9;
+      --muted: #9eb0c9;
+      --accent: #38bdf8;
+      --border: #233247;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    header, main, footer { max-width: 1020px; margin: 0 auto; padding: 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.12rem; letter-spacing: 0.01em; }
+    .pill {
+      font-size: 0.84rem; color: var(--accent);
+      border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px;
+    }
+    .hero { padding: 44px 0 24px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 1.06rem; max-width: 72ch; margin: 0; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .btn {
+      display: inline-block; padding: 11px 18px; border-radius: 8px;
+      text-decoration: none; font-weight: 600;
+    }
+    .btn-primary { background: var(--accent); color: #061018; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+    .section-title { font-size: 1.15rem; margin: 34px 0 14px; color: var(--text); }
+    .grid-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-portfolio { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .card.featured { background: var(--panel-hi); border-color: #2f4b6e; }
+    .tag {
+      display: inline-block; font-size: 0.76rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px;
+    }
+    .card h2, .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .policy { margin-top: 22px; }
+    footer {
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Lucius Technologies · 禹光科技</div>
+    <div class="pill">ISE 2027 Temporary Microsite · Barcelona (Feb 2–5, 2027)</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hybrid Optical-Power Interconnects for Compute, Vision & ProAV</h1>
+      <p class="lead">
+        Focused meeting hub for ISE 2027 engineering and procurement discussions. Register-level Optical Engine (OE)
+        architecture pairs optical high-speed signal paths with dedicated copper power and sideband delivery where required.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:vliu@luciustech.com?subject=ISE%202027%20Meeting%20%E2%80%94%20Lucius%20Technologies">
+          Schedule ISE 2027 Meeting
+        </a>
+        <a class="btn btn-ghost" href="https://luciustech.com" target="_blank" rel="noopener">
+          Corporate Site (luciustech.com)
+        </a>
+      </div>
+    </section>
+
+    <h2 class="section-title">Featured Developments</h2>
+    <section class="grid-featured">
+      <article class="card featured">
+        <span class="tag">Compute & Fabric</span>
+        <h3>PCIe Gen5 / Gen6 x16 CDFP AOC</h3>
+        <p>
+          High-density optical active cables for AI compute, expansion fabrics, and bench qualification,
+          supporting sideband reset signaling alongside optical lane transport.
+        </p>
+      </article>
+      <article class="card featured">
+        <span class="tag">Machine Vision</span>
+        <h3>Cage-Less 100G QSFP28 SR4 Module</h3>
+        <p>
+          Low-profile optical module with a re-laid-out internal optical engine and pigtailed MPO/MTP interface
+          for space-constrained industrial cameras and OEMs.
+        </p>
+      </article>
+    </section>
+
+    <h2 class="section-title">Core Qualification Portfolio</h2>
+    <section class="grid-portfolio">
+      <article class="card">
+        <h3>USB Series AOCs</h3>
+        <p>Active optical cables for industrial machine vision links requiring extended reach and EMI immunity.</p>
+      </article>
+      <article class="card">
+        <h3>Type-C AOC (DP Alt-Mode)</h3>
+        <p>ProAV optical transport with DisplayPort Alt-Mode auto-switching and host-matched power/sideband design.</p>
+      </article>
+      <article class="card">
+        <h3>OE Architecture & ODM</h3>
+        <p>Register-level optical engine customization and OEM/ODM assembly discussions under mutual NDA.</p>
+      </article>
+    </section>
+
+    <section class="card policy">
+      <h2>Sample & Qualification Policy</h2>
+      <p>
+        Engineering samples are gated on bench compatibility verification before commercial pricing. Standard engagements
+        use freight-paid dispatch (SF Express for Greater China; FedEx/DHL international); Tier-1 strategic exceptions
+        require executive approval and mutual-NDA review.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div>Temporary ISE 2027 Event Microsite · <a href="https://luciustech.com">luciustech.com</a></div>
+    <div>Contact: <a href="mailto:vliu@luciustech.com">vliu@luciustech.com</a> · SND, Suzhou</div>
+  </footer>
+</body>
+</html>
