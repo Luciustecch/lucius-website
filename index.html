@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lucius Technologies (禹光科技) — Optical & Hybrid Interconnects</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --text: #e8eef8;
+      --muted: #9fb0c8;
+      --accent: #4ea8de;
+      --border: #243044;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header, main, footer { max-width: 960px; margin: 0 auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 700; font-size: 1.1rem; }
+    .hero { padding: 48px 0 28px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.2; margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 28px 0; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .cta {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #071018;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Lucius Technologies · 禹光科技</div>
+    <div>ISE 2027 · Barcelona (Feb 2–5, 2027)</div>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Optical High-Speed Interconnects with Copper Power & Sideband Support</h1>
+      <p class="lead">
+        Register-level Optical Engine (OE) architecture for AI compute, space-constrained machine vision,
+        and ProAV—pairing optical signal transport with dedicated copper power and sideband delivery where required.
+      </p>
+      <a class="cta" href="mailto:vliu@luciustech.com?subject=ISE%202027%20Meeting%20%E2%80%94%20Lucius%20Technologies">
+        Request ISE 2027 Meeting
+      </a>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>PCIe Modules & AOCs</h2>
+        <p>High-speed interconnects for AI compute infrastructure, expansion fabrics, and data-center qualification.</p>
+      </article>
+      <article class="card">
+        <h2>Cage-Less 100G SR4</h2>
+        <p>Low-profile optical modules tailored for space-constrained industrial machine vision cameras and OEMs.</p>
+      </article>
+      <article class="card">
+        <h2>USB Series AOCs</h2>
+        <p>Active optical cables for industrial machine vision links requiring reach and signal integrity.</p>
+      </article>
+      <article class="card">
+        <h2>Type-C AOC (DP Alt-Mode)</h2>
+        <p>ProAV optical transport with DisplayPort Alt-Mode support and host-matched power/sideband design.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Qualification & Sample Policy</h2>
+      <p>
+        Evaluation terms depend on customer tier and IP boundaries. Standard engagements begin with bench compatibility
+        verification and freight-paid terms; strategic Tier-1 exceptions follow executive and mutual-NDA review.
+      </p>
+    </section>
+  </main>
+  <footer>
+    Contact: vliu@luciustech.com · Suzhou, China
+  </footer>
+</body>
+</html>
