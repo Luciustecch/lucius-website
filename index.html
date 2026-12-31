@@ -3,139 +3,410 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lucius Technologies (禹光科技) · ISE 2027 Event Microsite</title>
+  <title>Lucius Technologies — Optical Interconnects &amp; ISE 2027 Microsite</title>
   <style>
     :root {
-      --bg: #090d14;
-      --panel: #111824;
-      --panel-hi: #162032;
-      --text: #edf2f9;
-      --muted: #9eb0c9;
-      --accent: #38bdf8;
-      --border: #233247;
+      --bg: #ffffff;
+      --surface: #f4f7fb;
+      --ink: #142033;
+      --muted: #52627a;
+      --brand: #0077d4;
+      --brand-dark: #005aa3;
+      --line: #dde5ef;
+      --overlay: rgba(24, 33, 47, 0.84);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    a { color: var(--accent); }
-    header, main, footer { max-width: 1020px; margin: 0 auto; padding: 24px; }
+    a { color: var(--brand); text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
     header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
-    .brand { font-weight: 700; font-size: 1.12rem; letter-spacing: 0.01em; }
-    .pill {
-      font-size: 0.84rem; color: var(--accent);
-      border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px;
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; min-height: 72px; flex-wrap: wrap;
     }
-    .hero { padding: 44px 0 24px; }
-    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; margin: 0 0 14px; }
-    .lead { color: var(--muted); font-size: 1.06rem; max-width: 72ch; margin: 0; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
-    .btn {
-      display: inline-block; padding: 11px 18px; border-radius: 8px;
-      text-decoration: none; font-weight: 600;
+    .logo { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo strong { font-size: 1.25rem; color: var(--brand); letter-spacing: 0.02em; }
+    .logo span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 0.95rem; font-weight: 500; }
+    nav a { color: var(--ink); }
+    nav a:hover { color: var(--brand); }
+    .micro-tag {
+      font-size: 0.78rem; padding: 5px 10px; border-radius: 999px;
+      background: var(--surface); color: var(--brand-dark); border: 1px solid var(--line);
     }
-    .btn-primary { background: var(--accent); color: #061018; }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
-    .section-title { font-size: 1.15rem; margin: 34px 0 14px; color: var(--text); }
-    .grid-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .grid-portfolio { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+    .hero {
+      min-height: 440px; display: flex; align-items: center; color: #fff;
+      background:
+        linear-gradient(90deg, rgba(16, 24, 38, 0.88) 0%, rgba(16, 24, 38, 0.62) 60%, rgba(16, 24, 38, 0.3) 100%),
+        linear-gradient(135deg, #243247 0%, #4b5e78 55%, #7e92ad 100%);
+    }
+    .hero-content { max-width: 680px; padding: 60px 0; }
+    .hero-kicker { font-size: 0.86rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8fd3ff; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.15; margin: 0 0 14px; font-weight: 600; }
+    .hero p { margin: 0 0 24px; color: #e2e8f0; font-size: 1.04rem; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 4px; font-weight: 600; font-size: 0.94rem; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-light { background: #fff; color: var(--ink); margin-left: 10px; }
+
+    section { padding: 68px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { margin: 0 0 8px; font-size: 1.8rem; font-weight: 600; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 74ch; }
+
+    .about-band { background: linear-gradient(135deg, #3c4856 0%, #6b7685 100%); padding: 60px 0; }
+    .about-card {
+      max-width: 800px; background: var(--overlay); color: #f1f5f9;
+      padding: 40px; border-left: 4px solid var(--brand);
+    }
+    .about-card h2 { margin: 0 0 14px; font-size: 1.75rem; color: #fff; font-weight: 600; }
+    .about-card p { margin: 0 0 12px; color: #dce4ee; }
+    .about-card p:last-child { margin-bottom: 0; }
+
+    .pillar { margin-bottom: 44px; }
+    .pillar:last-child { margin-bottom: 0; }
+    .pillar-title { font-size: 1.3rem; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
     .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+      display: flex; flex-direction: column;
     }
-    .card.featured { background: var(--panel-hi); border-color: #2f4b6e; }
-    .tag {
-      display: inline-block; font-size: 0.76rem; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px;
+    .card-img {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+      background: #f0f3f7; border-bottom: 1px solid var(--line); display: block;
     }
-    .card h2, .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-    .policy { margin-top: 22px; }
-    footer {
-      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
-      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    .card-img-cage,
+    .card-img-cdfp,
+    .card-img-qsfpdd {
+      object-fit: contain;
+      object-position: center;
+      background: #f4f7fb;
+      padding: 8px;
     }
+    .card-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+    .tag { font-size: 0.78rem; font-weight: 700; color: var(--brand); letter-spacing: 0.05em; text-transform: uppercase; }
+    .card h4 { margin: 6px 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; }
+    .specs { margin: auto 0 0; padding: 10px 0 0 16px; border-top: 1px solid var(--line); font-size: 0.87rem; }
+    .specs li { margin-bottom: 4px; }
+
+    .band-alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .info-box { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
+    .info-box h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .info-box p { margin: 0 0 12px; color: var(--muted); font-size: 0.93rem; }
+    .info-box p:last-child { margin-bottom: 0; }
+    .contact-list { list-style: none; padding: 0; margin: 0; font-size: 0.95rem; }
+    .contact-list li { margin-bottom: 10px; }
+    .contact-list strong { display: inline-block; min-width: 92px; color: var(--ink); }
+
+    footer { background: #101826; color: #cbd5e1; padding: 36px 0; font-size: 0.9rem; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer a { color: #7dd3fc; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">Lucius Technologies · 禹光科技</div>
-    <div class="pill">ISE 2027 Temporary Microsite · Barcelona (Feb 2–5, 2027)</div>
+    <div class="container nav-wrap">
+      <a class="logo" href="#home">
+        <strong>LUCIUS</strong>
+        <span>Technologies · 禹光科技</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Lucius</a>
+        <a href="#products">Product Center</a>
+        <a href="#news">News Center</a>
+        <a href="#contact">Contact Us</a>
+        <span class="micro-tag">ISE 2027 Microsite</span>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <h1>Hybrid Optical-Power Interconnects for Compute, Vision & ProAV</h1>
-      <p class="lead">
-        Focused meeting hub for ISE 2027 engineering and procurement discussions. Register-level Optical Engine (OE)
-        architecture pairs optical high-speed signal paths with dedicated copper power and sideband delivery where required.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:vliu@luciustech.com?subject=ISE%202027%20Meeting%20%E2%80%94%20Lucius%20Technologies">
-          Schedule ISE 2027 Meeting
-        </a>
-        <a class="btn btn-ghost" href="https://luciustech.com" target="_blank" rel="noopener">
-          Corporate Site (luciustech.com)
-        </a>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-kicker">Optical Interconnects for AI, Industrial Vision &amp; ProAV</div>
+        <h1>Deterministic Optical Reach.<br />Built for Compute, Vision &amp; AV.</h1>
+        <p>
+          Register-level Optical Engine (OE) architecture pairing optical high-speed signal transport with dedicated
+          copper power and sideband delivery where required—prepared for ISE 2027 (Barcelona, Feb 2–5, 2027).
+        </p>
+        <a class="btn btn-primary" href="#products">View Product Center</a>
+        <a class="btn btn-light" href="#contact">Book ISE 2027 Briefing</a>
       </div>
     </section>
 
-    <h2 class="section-title">Featured Developments</h2>
-    <section class="grid-featured">
-      <article class="card featured">
-        <span class="tag">Compute & Fabric</span>
-        <h3>PCIe Gen5 / Gen6 x16 CDFP AOC</h3>
-        <p>
-          High-density optical active cables for AI compute, expansion fabrics, and bench qualification,
-          supporting sideband reset signaling alongside optical lane transport.
-        </p>
-      </article>
-      <article class="card featured">
-        <span class="tag">Machine Vision</span>
-        <h3>Cage-Less 100G QSFP28 SR4 Module</h3>
-        <p>
-          Low-profile optical module with a re-laid-out internal optical engine and pigtailed MPO/MTP interface
-          for space-constrained industrial cameras and OEMs.
-        </p>
-      </article>
+    <section id="about" class="about-band">
+      <div class="container">
+        <div class="about-card">
+          <h2>About Lucius</h2>
+          <p>
+            Founded in Suzhou with over a decade of active optical cable engineering experience, Lucius Technologies
+            brings optical communication beyond legacy boundaries—supporting industrial production, compute fabrics,
+            and ProAV workflows in everyday life.
+          </p>
+          <p>
+            Our mission is to expand optical interconnect adoption across broader application environments while
+            protecting core OE architecture and engineering reliability.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <h2 class="section-title">Core Qualification Portfolio</h2>
-    <section class="grid-portfolio">
-      <article class="card">
-        <h3>USB Series AOCs</h3>
-        <p>Active optical cables for industrial machine vision links requiring extended reach and EMI immunity.</p>
-      </article>
-      <article class="card">
-        <h3>Type-C AOC (DP Alt-Mode)</h3>
-        <p>ProAV optical transport with DisplayPort Alt-Mode auto-switching and host-matched power/sideband design.</p>
-      </article>
-      <article class="card">
-        <h3>OE Architecture & ODM</h3>
-        <p>Register-level optical engine customization and OEM/ODM assembly discussions under mutual NDA.</p>
-      </article>
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <h2>Product Center</h2>
+          <p>Specifications reflect the current Lucius Technologies engineering datasheets; final BOM and LPO options are confirmed per qualification gate.</p>
+        </div>
+
+        <div class="pillar">
+          <h3 class="pillar-title">1. PCIe for AI</h3>
+          <div class="grid">
+            <article class="card">
+              <img class="card-img card-img-cdfp" src="assets/PCIe%20Gen5%20x16%20CDFP.png" alt="CDFP 16X PCIe 6.0 CXL 3.0 Active Optical Cable" />
+              <div class="card-body">
+                <div class="tag">PCIe 6.0 / CXL 3.0 · LPO Option Available</div>
+                <h4>CDFP 16X PCIe 6.0 / CXL 3.0 AOC</h4>
+                <p>SFF-TA-1032 (CopprLink) 16-lane optical active cable with CMIS 5.2 management and 850 nm VCSEL/PD array.</p>
+                <ul class="specs">
+                  <li>Rate: Up to 64 Gbps/lane (PAM4)</li>
+                  <li>Power: ≤ 8.5 W/end (12 V + 3.3 V)</li>
+                  <li>Reach &amp; Temp: 10 m OM3 · 0–70 °C case</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-img card-img-qsfpdd" src="assets/PCIe%20Gen5%20x8%20QSFP-DD.jpg" alt="PCIe Gen5 8X QSFP-DD Active Optical Cable" />
+              <div class="card-body">
+                <div class="tag">PCIe Gen5 · QSFP-DD</div>
+                <h4>PCIe Gen5 8X QSFP-DD AOC</h4>
+                <p>Hot-pluggable QSFP-DD (HW Rev 6.2) active optical cable for PCIe Gen5 expansion and CMIS 5.2 telemetry.</p>
+                <ul class="specs">
+                  <li>Rate: Up to 32 Gbps/lane (NRZ)</li>
+                  <li>Power: ≤ 4.5 W/end (3.3 V)</li>
+                  <li>Reach &amp; Temp: 10 m / 20 m · 0–70 °C case</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <h3 class="pillar-title">2. Industrial Optical Modules &amp; High-Flex AOCs</h3>
+          <div class="grid">
+            <article class="card">
+              <img class="card-img" src="assets/MPO.jpg" alt="12-Fiber MicroCore MPO-MPO High-Flex Cable" />
+              <div class="card-body">
+                <div class="tag">12-Fiber MicroCore · Type B</div>
+                <h4>12-Fiber MicroCore MPO-MPO High-Flex Cable</h4>
+                <p>Female-to-female 12-fiber high-flex patch cable for machine vision and optical interconnects, Key-up to Key-up Type B polarity.</p>
+                <ul class="specs">
+                  <li>Cable: Ø3.0 mm 12F mini round (OM3/OM4 MM)</li>
+                  <li>Loss (850 nm MM): IL ≤ 0.75 dB · RL ≥ 25 dB</li>
+                  <li>Polarity: Type B (A1→B12 … A12→B1)</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-img card-img-cage" src="assets/Cage%20less%20100G%20SR4%20Module.jpg" alt="Cage-Less 100G SR4 Compact Optical Module" />
+              <div class="card-body">
+                <div class="tag">Cage-Less Compact · MPO/MTP Pigtailed</div>
+                <h4>100G SR4 Compact Optical Module</h4>
+                <p>Shortened, latch-free QSFP-class module with threaded mounting holes and non-hermetic COB OE for tight camera bays.</p>
+                <ul class="specs">
+                  <li>Rate: 25.78125 / 27.9525 Gbps/lane (850 nm)</li>
+                  <li>Reach: Up to 70 m OM3 / 100 m OM4</li>
+                  <li>Supply: 3.3 V · Confirm C/I-Temp &amp; power cap</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-img" src="assets/100G%20QSFP28%20SR4.jpg" alt="100G QSFP28 SR4 Optical Module" />
+              <div class="card-body">
+                <div class="tag">QSFP28 SR4 · CoaXPress (CXP) 3.0</div>
+                <h4>100G QSFP28 SR4 Optical Module (CXP 3.0)</h4>
+                <p>Standard QSFP28 4×25G 850 nm VCSEL optical transceiver supporting CoaXPress 3.0 machine vision links and 100GBASE-SR4.</p>
+                <ul class="specs">
+                  <li>Rate: 25.78125 Gbps/lane (4 channels)</li>
+                  <li>Reach: Up to 70 m OM3 / 100 m OM4</li>
+                  <li>Power &amp; Temp: ≤ 3.5 W (3.3 V) · 0–70 °C case</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-img" src="assets/USB%20A-Micro%20B%20AOC.jpg" alt="USB 3.2 A-Micro B High-Flex Active Optical Cable" />
+              <div class="card-body">
+                <div class="tag">USB 3.2 · A-Micro B</div>
+                <h4>USB 3.0 / 3.2 A-Micro B High-Flex AOC</h4>
+                <p>Active optical cable for machine vision cameras with locking screws, EMI/ESD shielding, and 1–40 m reach.</p>
+                <ul class="specs">
+                  <li>Rate: USB 3.2 Gen2 10 Gbps (+ 480 Mbps)</li>
+                  <li>Cable: High-flex raw cable · 4.8 mm OD</li>
+                  <li>Operating Temp: 0–50 °C (confirm bend/drag)</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-img" src="assets/USB%20A-B%20AOC.jpg" alt="USB 3.2 A-B Active Optical Cable" />
+              <div class="card-body">
+                <div class="tag">USB 3.2 · A-B MM</div>
+                <h4>USB 3.2 A-B Active Optical Cable</h4>
+                <p>Long-reach Type-A to Type-B optical cable up to 40 m with shielded housings for industrial vision hosts.</p>
+                <ul class="specs">
+                  <li>Rate: USB 3.2 Gen2 10 Gbps</li>
+                  <li>Power: 5 V / 0.9 A</li>
+                  <li>Operating Temp: 0–50 °C · 25 mm min bend</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-img" src="assets/USB%20A-C%20AOC.jpg" alt="USB 3.2 A-C High-Flex Active Optical Cable" />
+              <div class="card-body">
+                <div class="tag">USB 3.2 · A-C High-Flex</div>
+                <h4>USB 3.2 A-C High-Flex AOC (Vision)</h4>
+                <p>High-flex raw cable A-C build for machine vision cameras—USB 2.0 removed for lean, flexible routing.</p>
+                <ul class="specs">
+                  <li>Rate: USB 3.2 Gen2 10 Gbps (no USB 2.0)</li>
+                  <li>Cable: High-flex raw cable · 1–50 m reach</li>
+                  <li>Power: 5 V 0.9 A ≤ 5 m · 0–50 °C</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-img" src="assets/40G%20QSFP%20SR4.jpg" alt="40G QSFP+ SR4 Optical Transceiver" />
+              <div class="card-body">
+                <div class="tag">QSFP+ SR4 · Reference Module</div>
+                <h4>40G QSFP+ SR4 Transceiver</h4>
+                <p>Standard 4×10G 850 nm VCSEL module compliant with QSFP+ MSA and 40GbE XLPPI for reference infrastructure.</p>
+                <ul class="specs">
+                  <li>Rate: 10.3125 Gbps/lane (4 channels)</li>
+                  <li>Reach: Up to 150 m OM3 MMF</li>
+                  <li>Power &amp; Temp: ≤ 3.5 W (3.3 V) · 0–70 °C case</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <h3 class="pillar-title">3. Type-C AOC for ProAV</h3>
+          <div class="grid">
+            <article class="card">
+              <img class="card-img" src="assets/Type-C%20DP%20ALTMODE.jpg" alt="USB Type-C Full-Featured DP Alt-Mode Active Optical Cable" />
+              <div class="card-body">
+                <div class="tag">DP Alt-Mode · 33.55 × 11 mm Module</div>
+                <h4>USB Type-C Full-Featured AOC &amp; Module</h4>
+                <p>Supports 2-lane DP1.4 + USB 3.2 and 4-lane DP1.4 + USB 2.0 up to 8K@60Hz / 4K@120Hz with E-Mark.</p>
+                <ul class="specs">
+                  <li>Video / Data: DP1.4 (32.4 Gbps) + 10 Gbps</li>
+                  <li>Power: USB PD (verify 60 W vs. 20 V/5 A)</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-img" src="assets/USB%20A-C%20AOC.jpg" alt="ProAV and Vision Type-C A-C Active Optical Cable" />
+              <div class="card-body">
+                <div class="tag">A-C High-Flex / MM</div>
+                <h4>ProAV &amp; Vision Type-C AOC Assemblies</h4>
+                <p>Optical USB-C assemblies (1–50 m A-C high-flex raw cable option for ProAV and vision links) with 0–50 °C rating.</p>
+                <ul class="specs">
+                  <li>Rate: USB 3.2 Gen2 10 Gbps (vision A-C drops USB 2.0)</li>
+                  <li>Power: 5 V 0.9 A ≤ 5 m (no power &gt; 5 m on A-C MM)</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <h3 class="pillar-title">4. Customized Design</h3>
+          <div class="grid">
+            <article class="card">
+              <div class="card-body">
+                <div class="tag">Mutual NDA · Register-Level OE</div>
+                <h4>OEM / ODM &amp; Optical Engine Integration</h4>
+                <p>Tailored pinouts, mechanical housings, multi-host architectures, and hybrid optical-power harnesses gated on bench verification.</p>
+                <ul class="specs">
+                  <li>Deliverables: Custom OE, PCB footprint, harness</li>
+                  <li>Governance: Mutual NDA &amp; exclusivity compliance</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="card policy">
-      <h2>Sample & Qualification Policy</h2>
-      <p>
-        Engineering samples are gated on bench compatibility verification before commercial pricing. Standard engagements
-        use freight-paid dispatch (SF Express for Greater China; FedEx/DHL international); Tier-1 strategic exceptions
-        require executive approval and mutual-NDA review.
-      </p>
+    <section id="news" class="band-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>News Center &amp; Qualification Policy</h2>
+        </div>
+        <div class="two-col">
+          <div class="info-box">
+            <h3>ISE 2027 — Barcelona (Feb 2–5, 2027)</h3>
+            <p>Pre-show briefing hub for PCIe for AI, Industrial Optical Modules &amp; High-Flex AOCs (including CXP 3.0 100G SR4), and ProAV Type-C AOCs.</p>
+          </div>
+          <div class="info-box">
+            <h3>Sample &amp; Freight Terms</h3>
+            <p>Samples require bench compatibility verification prior to pricing. Freight-paid dispatch (SF in Greater China; FedEx/DHL international); Tier-1 exceptions require executive and mutual-NDA review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact Us</h2>
+          <p>Reach out for full datasheets, ISE 2027 meeting slots in Barcelona, or mutual-NDA custom optical engine inquiries.</p>
+        </div>
+        <div class="two-col">
+          <div class="info-box">
+            <h3>Direct Engineering &amp; Sales</h3>
+            <ul class="contact-list">
+              <li><strong>Company:</strong> Lucius Technologies Suzhou Co., Ltd</li>
+              <li><strong>Email:</strong> <a href="mailto:sales@luciustech.com">sales@luciustech.com</a></li>
+              <li><strong>Website:</strong> <a href="https://luciustech.com" target="_blank" rel="noopener">https://luciustech.com</a></li>
+              <li><strong>Address:</strong> No. 19 Yongan Road, SND, Suzhou, China</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>ISE 2027 Meeting &amp; Sample Requests</h3>
+            <p>Include your target link interface (PCIe Gen5/6, CXP 3.0 100G SR4, USB 3.2 High-Flex, or Type-C DP Alt-Mode), cable length, and host platform to speed up bench compatibility review.</p>
+            <a class="btn btn-primary" href="mailto:sales@luciustech.com?subject=ISE%202027%20Meeting%20%2F%20Datasheet%20Request">Email sales@luciustech.com</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div>Temporary ISE 2027 Event Microsite · <a href="https://luciustech.com">luciustech.com</a></div>
-    <div>Contact: <a href="mailto:vliu@luciustech.com">vliu@luciustech.com</a> · SND, Suzhou</div>
+    <div class="container footer-grid">
+      <div>
+        <strong>Lucius Technologies Suzhou Co., Ltd</strong><br />
+        No. 19 Yongan Road, SND, Suzhou, China · <a href="https://luciustech.com" target="_blank" rel="noopener">luciustech.com</a>
+      </div>
+      <div>
+        Direct Contact: <a href="mailto:sales@luciustech.com">sales@luciustech.com</a><br />
+        ISE 2027 · Barcelona (Feb 2–5, 2027)
+      </div>
+    </div>
   </footer>
 </body>
 </html>
